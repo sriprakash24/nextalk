@@ -1,0 +1,49 @@
+server:
+  port: 8083
+
+spring:
+  application:
+    name: AI-SERVICE
+  webflux:
+    multipart:
+      max-in-memory-size: 10MB
+      max-disk-usage-per-part: 20MB
+
+eureka:
+  client:
+    service-url:
+      defaultZone: http://localhost:8761/eureka/
+    fetch-registry: true
+    register-with-eureka: true
+  instance:
+    prefer-ip-address: true
+    lease-renewal-interval-in-seconds: 10
+
+# Groq API configuration
+# GROQ_API_KEY must be exported as an environment variable before starting the service.
+# Get a free key at https://console.groq.com/keys
+groq:
+  api:
+    key: ${GROQ_API_KEY:}
+    base-url: https://api.groq.com/openai/v1/chat/completions
+    model: llama3-8b-8192
+    transcription-url: https://api.groq.com/openai/v1/audio/transcriptions
+    whisper-model: whisper-large-v3
+    timeout-seconds: 20
+
+# Voice notes longer than this many words get an auto-summary attached
+voice:
+  summary-word-threshold: 40
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+  endpoint:
+    health:
+      show-details: always
+
+logging:
+  level:
+    com.nextalk.aiservice: INFO

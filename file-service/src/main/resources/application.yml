@@ -1,0 +1,43 @@
+server:
+  port: 8085
+
+spring:
+  application:
+    name: FILE-SERVICE
+
+  servlet:
+    multipart:
+      enabled: true
+      max-file-size: 10MB
+      max-request-size: 10MB
+
+eureka:
+  client:
+    service-url:
+      defaultZone: http://localhost:8761/eureka/
+    fetch-registry: true
+    register-with-eureka: true
+  instance:
+    prefer-ip-address: true
+    lease-renewal-interval-in-seconds: 10
+
+# File-service specific settings
+nextalk:
+  file:
+    upload-dir: ./uploads
+    base-url: http://localhost:8085/api/files
+    max-size-bytes: 10485760          # 10MB
+    allowed-extensions: jpg,jpeg,png,gif,webp,pdf,docx,txt
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+  endpoint:
+    health:
+      show-details: always
+
+logging:
+  level:
+    com.nextalk.fileservice: INFO

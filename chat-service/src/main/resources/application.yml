@@ -1,0 +1,41 @@
+server:
+  port: 8082
+
+spring:
+  application:
+    name: CHAT-SERVICE
+
+  data:
+    mongodb:
+      uri: mongodb://localhost:27017/nextalk_chat
+
+  redis:
+    host: localhost
+    port: 6379
+
+  kafka:
+    bootstrap-servers: localhost:9092
+    producer:
+      key-serializer: org.apache.kafka.common.serialization.StringSerializer
+      value-serializer: org.springframework.kafka.support.serializer.JsonSerializer
+
+eureka:
+  client:
+    service-url:
+      defaultZone: http://localhost:8761/eureka/
+  instance:
+    prefer-ip-address: true
+
+# 32-character key required for AES-256 (256 bits = 32 bytes)
+encryption:
+  key: ${ENCRYPTION_KEY:NexTalk32CharSecretKeyForAES256!}
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+
+logging:
+  level:
+    com.nextalk.chatservice: DEBUG
